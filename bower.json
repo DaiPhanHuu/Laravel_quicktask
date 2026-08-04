@@ -1,0 +1,21 @@
+{
+  "name": "Laravel_quicktask",
+  "description": "",
+  "main": "",
+  "authors": [
+    "DaiPhanHuu <daiph3505@gmail.com>"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/DaiPhanHuu/Laravel_quicktask",
+  "private": true,
+  "ignore": [
+    "**/.*",
+    "node_modules",
+    "bower_components",
+    "test",
+    "tests"
+  ],
+  "dependencies": {
+    "light-bootstrap-dashboard": "creativetimofficial/light-bootstrap-dashboard"
+  }
+}
