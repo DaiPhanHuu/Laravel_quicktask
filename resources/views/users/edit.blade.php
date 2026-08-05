@@ -12,7 +12,7 @@
                     {{ __('User Edit') }}
                 </div>
             </div>
-            <form action = {{ route('users.update', ['user' => $user->id]) }} method="POST">
+            <form action="{{ route('users.update', ['user' => $user->id]) }}" method="POST">
               @csrf
               @method('PUT')
               <div class="mt-4">

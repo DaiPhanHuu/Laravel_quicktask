@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use DB;
 
 class UserController extends Controller
 {
@@ -14,7 +15,7 @@ class UserController extends Controller
     public function index()
     {
         return view('users.index', [
-            'users' => User::all(),
+            'users' => User::all()->load('tasks'),
         ]);
         
     }
@@ -56,8 +57,8 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        $user->username = $request->name;
-        $user->save();
+        DB::table('users')->where('id', $user->id)
+        ->update(['username' => $request->name]);
 
         return back();
     }
