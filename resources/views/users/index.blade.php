@@ -21,6 +21,7 @@
                   <th class="text-gray-900 dark:text-gray-100" scope = "col">#</th>
                   <th class="text-gray-900 dark:text-gray-100" scope = "col">Name</th>
                   <th class="text-gray-900 dark:text-gray-100" scope = "col">Username</th>
+                  <th class="text-gray-900 dark:text-gray-100" scope = "col">Tasks</th>
                   <th class="text-gray-900 dark:text-gray-100" scope = "col">Action</th>
                 </tr>
               </thead>
@@ -30,10 +31,17 @@
                     <td class="text-gray-900 dark:text-gray-100 text-center" scope = "row">{{ $index }}</td>
                     <td class="text-gray-900 dark:text-gray-100">{{ $user->fullname }}</td>
                     <td class="text-gray-900 dark:text-gray-100">{{ $user->username }}</td>
+                    <td class="text-gray-900 dark:text-gray-100">
+                    @foreach ($user->tasks as $task)
+                      <p>{{ $task->name }}</p>
+                    @endforeach
+                    </td>
                     <td>
-                      <x-primary-button class="mt-4">
-                        {{ __('Edit') }}
-                      </x-primary-button>
+                      <a href="{{ route('users.edit', ['user' => $user->id]) }}">
+                        <x-primary-button class="mt-4">
+                          {{ __('Edit') }}
+                        </x-primary-button>
+                      </a>
                       <x-primary-button class="mt-4">
                         {{ __('Delete') }}
                       </x-primary-button>
